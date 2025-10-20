@@ -1,0 +1,488 @@
+* { /* selector universal: afecta a todos los elementos del documento */
+    margin: 0; /* elimina el margen por defecto de todos los elementos */
+    padding: 0; /* elimina el padding por defecto de todos los elementos */
+    box-sizing: border-box; /* hace que width/height incluyan padding y border (más predecible) */
+}
+
+body { /* estilos globales para la etiqueta <body> */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* tipografía por defecto del sitio */
+    overflow-x: hidden; /* evita scroll horizontal si algún elemento se sale del ancho */
+    background: linear-gradient(135deg, #e6f7ff 0%, #f0fff7 100%); /* fondo degradado diagonal del body */
+    color: #001a33; /* color de texto por defecto */
+}
+
+/* Navegación */
+nav { /* estilo para la barra de navegación (<nav>) */
+    position: fixed; /* fija la barra en la parte superior de la ventana */
+    top: 0; /* la mantiene pegada al borde superior */
+    width: 100%; /* ocupa todo el ancho de la ventana */
+    background: rgba(0, 0, 0, 0.85); /* fondo semitransparente negro para la nav */
+    backdrop-filter: blur(10px); /* difumina lo que hay detrás (efecto vidrio) */
+    padding: 1.5rem 5%; /* espacio interno: 1.5rem arriba/abajo y 5% a los lados */
+    z-index: 1000; /* sitúa la nav por encima de casi todo (evita que la tapen otros elementos) */
+    box-shadow: 0 4px 20px rgba(0, 255, 170, 0.1); /* sombra sutil debajo de la nav (valores: offset-x, offset-y, blur, color) */
+}
+
+nav .container { /* contenedor interno dentro de la nav */
+    display: flex; /* uso de flexbox para alinear elementos en línea */
+    justify-content: space-between; /* separa los elementos (logo a la izquierda, menú a la derecha) */
+    align-items: center; /* centra verticalmente los elementos dentro del contenedor */
+    max-width: 1400px; /* limita el ancho máximo del contenido */
+    margin: 0 auto; /* centra horizontalmente el contenedor dentro de la nav */
+}
+
+.logo { /* estilo para el logotipo (clase .logo) */
+    font-size: 2rem; /* tamaño de letra grande para el logo */
+    font-weight: bold; /* texto en negrita */
+    background: linear-gradient(135deg, #00ffaa, #0066ff); /* degradado de color aplicado al texto (se usa con background-clip) */
+    background-clip: text; /* recorta el fondo al contorno del texto (nota: en navegadores webkit suele usarse -webkit-background-clip: text) */
+    -webkit-text-fill-color: transparent; /* hace transparente el relleno del texto para que se vea el background-clip en WebKit */
+    animation: glow 2s ease-in-out infinite; /* aplica la animación definida en @keyframes glow (ver más abajo) */
+}
+
+nav ul { /* lista de enlaces del menú */
+    display: flex; /* coloca los elementos de la lista en fila */
+    list-style: none; /* quita las viñetas por defecto de la lista */
+    gap: 2rem; /* espacio entre elementos del menú */
+}
+
+nav a { /* estilo para los enlaces dentro de la nav */
+    color: #fff; /* color blanco para el texto del enlace */
+    text-decoration: none; /* quita subrayado */
+    font-weight: 500; /* peso medio de la fuente */
+    transition: all 0.3s; /* transiciones suaves para cambios (color, transform, etc.) */
+    position: relative; /* necesario para posicionar pseudo-elementos relativos al enlace */
+}
+
+nav a:hover { /* estado hover de los enlaces */
+    color: #00ffaa; /* cambia el color del texto al pasar el ratón */
+}
+
+nav a::after { /* pseudo-elemento que crea una línea/underline animada debajo del enlace */
+    content: ''; /* necesario para que exista el pseudo-elemento */
+    position: absolute; /* posición absoluta relativa al enlace */
+    bottom: -5px; /* situado justo debajo del texto */
+    left: 0; /* empieza en la izquierda del enlace */
+    width: 0; /* inicialmente sin ancho (se anima a 100% en hover) */
+    height: 2px; /* grosor de la línea */
+    background: linear-gradient(90deg, #00ffaa, #0066ff); /* degradado para la línea inferior */
+    transition: width 0.3s; /* anima el ancho cuando cambia (hover) */
+}
+
+nav a:hover::after { /* al hacer hover se expande la línea inferior */
+    width: 100%; /* la línea ocupa todo el ancho del enlace */
+}
+
+/* Contenedor de la sección de contacto */
+.contacto-container { /* contenedor específico para la sección contacto */
+    display: flex;              /* usa flexbox para organizar el contenido */
+    flex-direction: column;     /* organiza los hijos en columna (vertical) */
+    align-items: center;        /* centra horizontalmente los elementos hijos */
+    justify-content: center;    /* centra verticalmente dentro del contenedor */
+    text-align: center;         /* centra el texto dentro de los elementos */
+    gap: 1rem;                  /* separación uniforme entre los elementos hijos */
+}
+
+
+/* Hero Section */
+.hero { /* sección principal (hero) de la página */
+    height: 100vh; /* ocupa la altura completa de la ventana del navegador */
+    display: flex; /* flexbox para centrar contenido */
+    align-items: center; /* centra verticalmente el contenido */
+    justify-content: center; /* centra horizontalmente el contenido */
+    background: linear-gradient(135deg, #e6f7ff 0%, #ccf5e7 50%, #e6f7ff 100%); /* fondo degradado del hero */
+    position: relative; /* necesario para posicionar pseudo-elementos decorativos relativos al hero */
+    overflow: hidden; /* oculta cualquier cosa que sobresalga (útil para los pseudo-elementos circulares) */
+}
+
+.hero::before,
+.hero::after { /* pseudo-elementos decorativos para el hero (ambos comparten reglas) */
+    content: ''; /* crean el elemento vacío */
+    position: absolute; /* se posicionan respecto al .hero */
+    border-radius: 50%; /* los hace circulares */
+    animation: float 8s ease-in-out infinite; /* animación flotante (definida en @keyframes float) */
+}
+
+.hero::before { /* primer círculo decorativo */
+    width: 500px; /* ancho del círculo */
+    height: 500px; /* alto del círculo */
+    background: radial-gradient(circle, rgba(0, 255, 170, 0.15), transparent); /* degradado radial para un halo suave */
+    top: 20%; /* posición vertical desde la parte superior del hero */
+    left: 10%; /* posición horizontal desde la izquierda */
+}
+
+.hero::after { /* segundo círculo decorativo */
+    width: 400px; /* ancho del círculo */
+    height: 400px; /* alto del círculo */
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.15), transparent); /* degradado radial azul suave */
+    bottom: 20%; /* posicionamiento desde abajo */
+    right: 10%; /* posicionamiento desde la derecha */
+    animation-duration: 6s; /* cambia la duración de la animación para este pseudo-elemento */
+    animation-direction: reverse; /* invierte la dirección de la animación (para variar el movimiento) */
+}
+
+.hero-content { /* contenedor del contenido dentro del hero (texto, botones) */
+    text-align: center; /* centra el texto */
+    z-index: 1; /* sitúa el contenido por encima de los pseudo-elementos decorativos */
+    padding: 2rem; /* espacio interno */
+}
+
+.hero h1 { /* estilo del título principal dentro del hero */
+    font-size: 4rem; /* tamaño grande para el encabezado */
+    margin-bottom: 1rem; /* separacion inferior */
+    background: linear-gradient(135deg, #00ffaa, #0066ff, #00ffaa); /* degradado aplicado al texto */
+    background-size: 200% auto; /* tamaño del fondo para permitir animación de movimiento del degradado */
+    background-clip: text; /* recorta el fondo al texto (visual) */
+    -webkit-text-fill-color: transparent; /* hace el relleno transparente para mostrar el background en WebKit */
+    animation: gradient 3s linear infinite; /* animación que mueve el degradado (ver @keyframes gradient) */
+}
+
+.hero p { /* párrafo descriptivo en el hero */
+    font-size: 1.5rem; /* tamaño de texto grande para buena legibilidad */
+    color: #0066ff; /* color azul para el párrafo */
+    margin-bottom: 2rem; /* espacio debajo del párrafo */
+}
+
+.cta-button { /* botón de llamada a la acción (call to action) */
+    padding: 1rem 3rem; /* relleno vertical y horizontal (lo hace tipo "pill") */
+    font-size: 1.1rem; /* tamaño de texto del botón */
+    background: linear-gradient(135deg, #00ffaa, #0066ff); /* fondo degradado del botón */
+    border: none; /* quita el borde por defecto */
+    color: white; /* color del texto dentro del botón */
+    border-radius: 50px; /* bordes muy redondeados (pill) */
+    cursor: pointer; /* cursor puntero al pasar por encima (indica clicable) */
+    transition: all 0.3s; /* transición suave para transformaciones y sombras */
+    box-shadow: 0 10px 30px rgba(0, 255, 170, 0.3); /* sombra pronunciada bajo el botón */
+    font-weight: bold; /* texto en negrita */
+}
+
+.cta-button:hover { /* estado hover del botón */
+    transform: translateY(-3px); /* desplaza ligeramente el botón hacia arriba para dar sensación de elevación */
+    box-shadow: 0 15px 40px rgba(0, 255, 170, 0.5); /* aumenta la sombra al hacer hover */
+}
+
+/* Secciones */
+section { /* regla general para todas las secciones <section> */
+    padding: 6rem 5%; /* padding arriba/abajo y lateral */
+    max-width: 1400px; /* ancho máximo del contenido */
+    margin: 0 auto; /* centra la sección horizontalmente */
+}
+
+.section-title { /* título de sección grande */
+    font-size: 3rem; /* tamaño grande del texto */
+    text-align: center; /* centra el título */
+    margin-bottom: 3rem; /* espacio debajo del título */
+    background: linear-gradient(135deg, #00ffaa, #0066ff); /* degradado aplicado al texto del título */
+    background-clip: text; /* recorta el degradado al texto (visual) */
+    -webkit-text-fill-color: transparent; /* permite que se vea el degradado en navegadores WebKit */
+}
+
+/* Cards */
+.cards { /* contenedor de tarjetas (cards) */
+    display: grid; /* usa CSS Grid para la disposición */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* columnas responsivas: tantas como quepan, mínimo 300px */
+    gap: 2rem; /* espacio entre las tarjetas */
+    margin-top: 3rem; /* separación superior */
+}
+
+.card { /* cada tarjeta individual */
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(0, 255, 170, 0.05)); /* fondo suave con degradado translúcido */
+    padding: 2.5rem; /* espacio interno de la tarjeta */
+    border-radius: 20px; /* esquinas redondeadas */
+    border: 1px solid rgba(0, 255, 170, 0.2); /* borde sutil con color translúcido */
+    transition: all 0.3s; /* transiciones suaves al hover */
+    position: relative; /* permite colocar elementos posicionados de forma absoluta dentro si es necesario */
+    overflow: hidden; /* recorta contenido que sobresalga */
+}
+
+.card:hover { /* al pasar el ratón por la tarjeta */
+    transform: translateY(-10px); /* eleva la tarjeta ligeramente */
+    border-color: #00ffaa; /* cambia el color del borde */
+    box-shadow: 0 20px 40px rgba(0, 255, 170, 0.2); /* añade sombra más pronunciada */
+}
+
+.card h3 { /* encabezado dentro de la tarjeta */
+    color: #00ffaa; /* color verde-azulado para el título */
+    margin-bottom: 1rem; /* separacion inferior */
+    font-size: 1.5rem; /* tamaño del encabezado */
+}
+
+.card p { /* párrafo dentro de la tarjeta */
+    color: #333; /* color de texto para buena legibilidad */
+    line-height: 1.6; /* altura de línea para mejorar lectura */
+}
+
+/* Misión y Visión */
+.mission-vision { /* bloque para misión y visión */
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 255, 170, 0.05)); /* fondo suave translúcido */
+    padding: 4rem; /* espacio interno generoso */
+    border-radius: 30px; /* esquinas muy redondeadas */
+    border: 1px solid rgba(0, 255, 170, 0.2); /* borde sutil */
+    margin-bottom: 3rem; /* espacio debajo del bloque */
+}
+
+.mission-vision h3 { /* título dentro del bloque misión/visión */
+    color: #0066ff; /* color azul para el título */
+    font-size: 2rem; /* tamaño del título */
+    margin-bottom: 1rem; /* separación inferior */
+}
+
+.mission-vision p { /* párrafo dentro del bloque misión/visión */
+    color: #333; /* color del texto */
+    line-height: 1.8; /* altura de línea amplia para lectura fluida */
+    font-size: 1.1rem; /* tamaño de fuente ligeramente mayor */
+}
+
+/* Valores */
+.valores-grid { /* grid para listar valores de la empresa */
+    display: grid; /* use CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* columnas responsivas con mínimo 250px */
+    gap: 2rem; /* espacio entre items */
+    margin-top: 2rem; /* separación superior */
+}
+
+.valor-item { /* cada ítem de valor */
+    text-align: center; /* centra el contenido dentro del ítem */
+    padding: 2rem; /* espacio interno */
+    background: rgba(0, 255, 170, 0.05); /* fondo translúcido suave */
+    border-radius: 15px; /* esquinas redondeadas */
+    border: 1px solid rgba(0, 255, 170, 0.2); /* borde sutil */
+    transition: all 0.3s; /* transiciones suaves al hover */
+}
+
+.valor-item:hover { /* efecto hover en cada valor */
+    background: rgba(0, 255, 170, 0.1); /* fondo un poco más visible al pasar el ratón */
+    transform: scale(1.05); /* ligera escala para destacar el ítem */
+}
+
+.valor-icon { /* icono representativo del valor */
+    font-size: 3rem; /* tamaño grande para el icono */
+    margin-bottom: 1rem; /* espacio debajo del icono */
+}
+
+.valor-item h4 { /* título (h4) dentro del valor */
+    color: #00ffaa; /* color del título */
+    margin-bottom: 0.5rem; /* espacio debajo */
+}
+
+
+.form-group { /* contenedor para cada grupo de formulario (label + input) */
+    margin-bottom: 1.5rem; /* espacio entre grupos */
+}
+
+.form-group label { /* etiqueta del campo del formulario */
+    display: block; /* hace que el label ocupe una línea completa */
+    color: #0066ff; /* color azul para la etiqueta */
+    margin-bottom: 0.5rem; /* espacio debajo del label */
+    font-weight: 500; /* peso medio para la etiqueta */
+}
+
+.form-group input,
+.form-group textarea { /* estilos compartidos para inputs y textarea */
+    width: 100%; /* ocupan el 100% del contenedor padre */
+    padding: 1rem; /* espacio interno cómodo para escribir */
+    background: rgba(255, 255, 255, 0.7); /* fondo blanco semitransparente */
+    border: 1px solid rgba(0, 102, 255, 0.3); /* borde azul claro translúcido */
+    border-radius: 10px; /* esquinas redondeadas */
+    color: #001a33; /* color del texto dentro del campo */
+    font-family: inherit; /* hereda la tipografía definida en body */
+    transition: all 0.3s; /* transiciones suaves para focus/hover */
+}
+
+.form-group input:focus,
+.form-group textarea:focus { /* estilos cuando el input/textarea tiene foco */
+    outline: none; /* quita el outline por defecto del navegador */
+    border-color: #00ffaa; /* cambia el color del borde al enfocar */
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.2); /* resplandor alrededor del campo al enfocarlo */
+}
+
+/* Footer */
+footer { /* pie de página */
+    background: #001a33; /* fondo oscuro para el footer */
+    padding: 3rem 5%; /* espacio interno */
+    text-align: center; /* centra el contenido */
+    border-top: 1px solid rgba(0, 255, 170, 0.3); /* línea sutil en la parte superior del footer */
+}
+
+footer p { /* párrafos dentro del footer */
+    color: #00ffaa; /* color verde-azulado para el texto del footer */
+}
+
+/* Animaciones */
+@keyframes float { /* keyframes para la animación "float" usada por los pseudo-elementos del hero */
+    0%, 100% { transform: translateY(0) rotate(0deg); } /* inicio y fin: posición base, sin rotación */
+    50% { transform: translateY(-50px) rotate(180deg); } /* a mitad de la animación se eleva y rota 180deg */
+}
+
+@keyframes gradient { /* keyframes para animar el desplazamiento del degradado en textos (hero h1, section-title, etc.) */
+    0% { background-position: 0% 50%; } /* empieza con el gradiente en la posición inicial */
+    50% { background-position: 100% 50%; } /* mueve el gradiente hacia la derecha a mitad de ciclo */
+    100% { background-position: 0% 50%; } /* vuelve al inicio para repetir la animación */
+}
+
+@keyframes glow { /* onda/sombra para simular brillo en el logo */
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 255, 170, 0.5)); } /* inicio y fin: sombra suave */
+    50% { filter: drop-shadow(0 0 20px rgba(0, 102, 255, 0.5)); } /* medio: sombra más amplia y de otro color */
+}
+
+/* Responsive */
+@media (max-width: 768px) { /* reglas para pantallas de ancho máximo 768px (tablets y móviles) */
+    .hero h1 { font-size: 2.5rem; } /* reduce el tamaño del h1 para móviles */
+    .hero p { font-size: 1.2rem; } /* reduce el tamaño del párrafo del hero */
+    nav ul { display: none; } /* oculta el menú horizontal en pantallas pequeñas (probablemente se use un menú hamburguesa) */
+    .section-title { font-size: 2rem; } /* reduce tamaño de los títulos de sección */
+}
+/* Estilos para la sección del logo */
+.logo-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.logo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.logo-image {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.logo-image:hover {
+    transform: scale(1.05);
+}
+
+.logo-description {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    width: 900px;
+    height: 95%;
+    margin-left: 1rem; /* mueve el texto un poco a la derecha */
+
+}
+
+.logo-description h3 {
+    color: #00a884;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+  
+}
+
+.logo-intro {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.logo-meaning {
+    margin: 2rem 0;
+}
+
+.meaning-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+}
+
+.color-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.meaning-item h4 {
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.meaning-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.logo-symbol {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #e9ecef;
+}
+
+.logo-symbol h4 {
+    color: #00a884;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.logo-symbol p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.logo-symbol ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 1.5rem 0;
+}
+
+.logo-symbol ul li {
+    padding: 0.8rem 0;
+    color: #555;
+    position: relative;
+    padding-left: 2rem;
+}
+
+.logo-symbol ul li:before {
+    content: "▸";
+    color: #00a884;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+}
+
+.logo-tagline {
+    font-style: italic;
+    color: #00a884;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f0fdf4;
+    border-left: 4px solid #00a884;
+    border-radius: 5px;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .logo-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .logo-image {
+        margin: 0 auto;
+    }
+    
+    .meaning-item {
+        flex-direction: column;
+    }
+    
+    .color-box {
+        width: 100%;
+        height: 50px;
+    }
+}
